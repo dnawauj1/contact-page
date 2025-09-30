@@ -28,27 +28,23 @@
   <div class="container">
     <h1>お問い合わせ</h1>
 
-    <!-- お問い合わせフォーム（Formspree） -->
-    <form action="https://formspree.io/f/mnngjpen" method="POST">
+    <!-- お問い合わせフォーム -->
+    <form id="contactForm" action="https://formspree.io/f/mnngjpen" method="POST">
       <h2>お問い合わせフォーム</h2>
       <p>以下のフォームに必要事項をご入力のうえ、送信してください。</p>
 
-      <!-- お名前 -->
       <label>お名前 <span style="color:red;">*</span><br>
         <input type="text" name="name" required>
       </label><br>
 
-      <!-- メールアドレス -->
       <label>メールアドレス <span style="color:red;">*</span><br>
         <input type="email" name="email" required>
       </label><br>
 
-      <!-- 電話番号 -->
       <label>電話番号<br>
         <input type="tel" name="phone" placeholder="例: 080-1234-5678">
       </label><br>
 
-      <!-- お問い合わせ種別 -->
       <label>お問い合わせ種別 <span style="color:red;">*</span><br>
         <select name="category" required>
           <option value="">選択してください</option>
@@ -59,24 +55,21 @@
         </select>
       </label><br>
 
-      <!-- 本文の注意書き -->
       <p style="font-size:0.9rem; color:#555; background:#f9f9f9; padding:10px; border-left:4px solid #2d7ef7;">
         ※できるだけ具体的にご記入ください。<br>
         （例：ご希望の保険種類、ご相談内容、現在のご加入状況など）<br>
         ご記入が難しい場合は、直接ヒアリングでも対応いたしますので、無理にご記入いただかなくても大丈夫です。
       </p>
 
-      <!-- 本文 -->
       <label>お問い合わせ内容 <span style="color:red;">*</span><br>
         <textarea name="message" rows="5" required></textarea>
       </label><br>
 
-      <!-- 送信ボタン -->
       <button type="submit">送信する</button>
     </form>
 
-    <!-- LINEボタン -->
-    <a class="btn line" href="https://line.me/ti/p/@yourlineid" target="_blank">
+    <!-- LINEボタン（差し替え済み） -->
+    <a class="btn line" href="https://lin.ee/RwLZSCE" target="_blank">
       LINEで相談する
     </a>
 
@@ -85,5 +78,24 @@
       電話する（080-2890-8206）
     </a>
   </div>
+
+  <!-- JSで送信後にthanks.htmlへリダイレクト -->
+  <script>
+    const form = document.getElementById("contactForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        window.location.href = "thanks.html"; // サンクスページへ移動
+      } else {
+        alert("送信に失敗しました。もう一度お試しください。");
+      }
+    });
+  </script>
 </body>
 </html>
