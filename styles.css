@@ -1,0 +1,41 @@
+body { font-family: sans-serif; background:#f5f5f5; margin:0; padding:20px; }
+
+.container { max-width:600px; margin:0 auto; }
+
+h1 { text-align:center; }
+
+.btn {
+  display:block; text-align:center; margin:15px 0; padding:15px;
+  border-radius:8px; font-size:18px; font-weight:bold; color:#fff;
+  text-decoration:none;
+}
+
+.line { background:#06c755; }
+.tel { background:#22b573; }
+
+form { background:#fff; padding:20px; border-radius:8px; margin-bottom:30px; }
+label { display:block; margin-bottom:10px; }
+input, textarea, select {
+  width:100%; padding:8px; margin-top:4px; border:1px solid #ccc; border-radius:4px;
+}
+button { background:#2d7ef7; color:#fff; border:none; padding:12px 20px; border-radius:6px; font-size:16px; cursor:pointer; }
+button:hover { opacity:0.9; }
+
+.required { color: red; }
+.help-note {
+  font-size:0.9rem; color:#555; background:#f9f9f9; padding:10px; border-left:4px solid #2d7ef7;
+}
+
+/* Thanks page */
+.box {
+  background:#fff; padding:40px; border-radius:8px;
+  max-width:600px; margin:80px auto; box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.box h1 { color:#2d7ef7; }
+
+.primary-link {
+  display:inline-block; margin-top:20px; padding:12px 20px;
+  background:#2d7ef7; color:#fff; text-decoration:none; border-radius:6px;
+}
+.primary-link:hover { opacity:0.9; }
